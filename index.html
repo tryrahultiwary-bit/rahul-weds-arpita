@@ -503,7 +503,7 @@ textarea{min-height:76px;resize:vertical}
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-  const CFG = {"opening": "ribbon", "ribbonHue": 345, "greeting": "Namaste!", "couple": "Rahul & Arpita", "whatsapp": "", "music": true}, OPENING = CFG.opening, RH = CFG.ribbonHue, GREET = CFG.greeting, COUPLE = CFG.couple, WA = CFG.whatsapp;
+  const CFG = {"opening": "ribbon", "ribbonHue": 345, "greeting": "Namaste!", "couple": "Rahul & Arpita", "whatsapp": "", "music": false}, OPENING = CFG.opening, RH = CFG.ribbonHue, GREET = CFG.greeting, COUPLE = CFG.couple, WA = CFG.whatsapp;
   if (!CFG.music) $('#music').remove();
   document.body.classList.add('locked');
 
