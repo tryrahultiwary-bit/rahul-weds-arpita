@@ -439,7 +439,48 @@ textarea{min-height:76px;resize:vertical}
     <div class="wrap">
       <div class="eyebrow" data-r>Location</div>
       <h2 data-split>How to Reach</h2>
-      <div class="map" id="map" data-r="zoom">
+      <style>
+.vtabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 0}
+.vtab{font:inherit;font-size:13px;letter-spacing:.04em;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--rose);cursor:pointer}
+.vtab.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.vmap{margin:16px auto 0;max-width:420px;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#efe7e0;box-shadow:0 24px 44px -26px rgba(74,44,64,.6)}
+.vmap iframe{width:100%;height:100%;border:0;display:block}
+.vmap{position:relative}
+.vmap::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:42px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 42'%3E%3Cpath d='M15 1C7.3 1 1 7.2 1 14.9 1 25.4 15 41 15 41s14-15.6 14-26.1C29 7.2 22.7 1 15 1z' fill='%23a3284f' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='15' cy='15' r='5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+.vwhen{margin:4px 0 0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+</style>
+      <div class="vtabs" data-r><button type="button" class="vtab on" data-i="0">Wedding</button><button type="button" class="vtab" data-i="1">Reception</button><button type="button" class="vtab" data-i="2">Tilak &middot; Haldi &middot; Sangeet</button></div>
+      <div class="vmap" data-r><iframe id="vframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of the venue" src="https://maps.google.com/maps?q=22.81015,86.20407&amp;z=16&amp;output=embed"></iframe></div>
+      <div class="addr" data-r>
+        <h3 id="vname">Dhalbhum Club</h3>
+        <p id="vaddr">Dhalbhum Road, near Agrasen Bhawan, Ambagan, Sakchi, Jamshedpur</p>
+        <p class="vwhen" id="vwhen">Barat &amp; Wedding &middot; Mon 18 Jan &middot; 7:00 pm</p>
+        <div class="row">
+          <a class="btn solid" id="vdir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.81015,86.20407">Get directions</a>
+          <button class="btn" id="vcopy" type="button">Copy address</button>
+        </div>
+        <div class="toast" id="vtoast" role="status"></div>
+      </div>
+<script>
+(() => {
+  const V = [{"name": "Dhalbhum Club", "addr": "Dhalbhum Road, near Agrasen Bhawan, Ambagan, Sakchi, Jamshedpur", "when": "Barat &amp; Wedding &middot; Mon 18 Jan &middot; 7:00 pm", "ll": "22.81015,86.20407"}, {"name": "Ramgarhia Sabha", "addr": "Tapti Road, Ambagan, Sakchi, Jamshedpur", "when": "Reception &amp; Dinner &middot; Wed 20 Jan &middot; 7:00 pm", "ll": "22.8012882,86.1952399"}, {"name": "Nagina Homes", "addr": "Behind Sadhna Sweet, Dimna Road, MGM, Mango, Jamshedpur", "when": "16 &amp; 17 Jan", "ll": "22.8399785,86.2304344"}], $ = s => document.querySelector(s);
+  let cur = 0;
+  document.querySelectorAll('.vtab').forEach(b => b.addEventListener('click', () => {
+    cur = +b.dataset.i; const v = V[cur];
+    document.querySelectorAll('.vtab').forEach(x => x.classList.toggle('on', x === b));
+    $('#vframe').src = 'https://maps.google.com/maps?q=' + v.ll + '&z=16&output=embed';
+    $('#vname').innerHTML = v.name; $('#vaddr').innerHTML = v.addr; $('#vwhen').innerHTML = v.when;
+    $('#vdir').href = 'https://www.google.com/maps/dir/?api=1&destination=' + v.ll;
+  }));
+  $('#vcopy').addEventListener('click', async () => {
+    const v = V[cur], t = v.name + ', ' + $('#vaddr').textContent;
+    try { await navigator.clipboard.writeText(t); $('#vtoast').textContent = 'Address copied'; }
+    catch (e) { $('#vtoast').textContent = t; }
+    setTimeout(() => $('#vtoast').textContent = '', 2500);
+  });
+})();
+</script>
+      <div style="display:none"><div class="map" id="map" data-r="zoom">
         <svg viewBox="0 0 300 200" aria-hidden="true">
           <defs><mask id="routeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="200"><path id="routeDraw" d="M28 172 C 80 150, 70 110, 130 120 S 220 120, 236 70" fill="none" stroke="#fff" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></mask></defs>
           <g mask="url(#routeMask)"><path class="route" d="M28 172 C 80 150, 70 110, 130 120 S 220 120, 236 70" fill="none" style="stroke:var(--rose)" stroke-width="2.6" stroke-linecap="round"/></g>
@@ -456,7 +497,7 @@ textarea{min-height:76px;resize:vertical}
           <button class="btn" id="copyAddr" type="button">Copy address</button>
         </div>
         <div class="toast" id="toast" role="status"></div>
-      </div>
+      </div></div>
     </div>
   </section>
 
